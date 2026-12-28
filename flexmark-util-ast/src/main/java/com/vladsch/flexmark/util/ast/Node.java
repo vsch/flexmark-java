@@ -694,8 +694,9 @@ public abstract class Node {
                 node.firstChild = null;
                 node.lastChild = null;
 
-                firstChild.parent = this;
-                lastChild.parent = this;
+                for (Node child = firstChild; child != null; child = child.next) {
+                    child.parent = this;
+                }
 
                 if (this.lastChild != null) {
                     this.lastChild.next = firstChild;
