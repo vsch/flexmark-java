@@ -1,5 +1,6 @@
 package com.vladsch.flexmark.ext.tables;
 
+import com.vladsch.flexmark.ast.CodeSpanContainer;
 import com.vladsch.flexmark.ast.Text;
 import com.vladsch.flexmark.ast.WhiteSpace;
 import com.vladsch.flexmark.ast.util.TextNodeConverter;
@@ -12,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Table cell of a {@link TableRow} containing inline nodes.
  */
-public class TableCell extends Node implements DelimitedNode {
+public class TableCell extends Node implements DelimitedNode, CodeSpanContainer {
     protected BasedSequence openingMarker = BasedSequence.NULL;
     protected BasedSequence text = BasedSequence.NULL;
     protected BasedSequence closingMarker = BasedSequence.NULL;
@@ -20,6 +21,24 @@ public class TableCell extends Node implements DelimitedNode {
     private boolean header;
     private Alignment alignment;
     private int span = 1;
+
+    @Override
+    public @NotNull CharSequence unescapeCodeSpan(@NotNull BasedSequence text) {
+        if (text.indexOf("\\|") == -1) return text;
+
+        // Only the table delimiter is escapable in a code span. Keep pairs
+        // of backslashes and all other code characters literal.
+        StringBuilder code = new StringBuilder(text.length());
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c == '\\' && i + 1 < text.length()) {
+                c = text.charAt(++i);
+                if (c != '|') code.append('\\');
+            }
+            code.append(c);
+        }
+        return code;
+    }
 
     public void trimWhiteSpace() {
         Node firstChild = getFirstChild();

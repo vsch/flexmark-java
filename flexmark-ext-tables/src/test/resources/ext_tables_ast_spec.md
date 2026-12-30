@@ -3674,7 +3674,7 @@ Place specified block in the specified point.
   <tbody>
     <tr><td><code>&lt;Block&gt;</code></td><td><code>block:&lt;BlockType&gt;</code></td><td>Block defined using item format (block types and material data supported)</td></tr>
     <tr><td><code>&lt;Location&gt;</code></td><td><code>loc:&lt;Location&gt;</code></td><td>Location where block will be placed</td></tr>
-    <tr><td><code>[Physics]</code></td><td><code>physics:&lt;true\|false&gt;</code></td><td>Apply physic to block nearby. Default - true.</td></tr>
+    <tr><td><code>[Physics]</code></td><td><code>physics:&lt;true|false&gt;</code></td><td>Apply physic to block nearby. Default - true.</td></tr>
   </tbody>
 </table>
 .
@@ -4418,6 +4418,66 @@ Document[0, 95]
           Emphasis[86, 89] textOpen:[86, 87, "*"] text:[87, 88, "1"] textClose:[88, 89, "*"]
             Text[87, 88] chars:[87, 88, "1"]
           Text[89, 89]
+````````````````````````````````
+
+
+### 604
+
+Escaped pipes inside code spans are unescaped only in table cells (GFM example 200).
+
+```````````````````````````````` example(Issue - 604: 1) options(gfm)
+| f\|oo  |
+| ------ |
+| b `\|` az |
+| b **\|** im |
+| **`a\\|b\\\|c\*d`** |
+
+`\|`
+.
+<table>
+  <thead>
+    <tr><th>f|oo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>b <code>|</code> az</td></tr>
+    <tr><td>b <strong>|</strong> im</td></tr>
+    <tr><td><strong><code>a\\|b\\|c\*d</code></strong></td></tr>
+  </tbody>
+</table>
+<p><code>\|</code></p>
+.
+Document[0, 81]
+  TableBlock[0, 76]
+    TableHead[0, 10]
+      TableRow[0, 10] rowNumber=1
+        TableCell[0, 10] header textOpen:[0, 1, "|"] text:[2, 7, "f\|oo"] textClose:[9, 10, "|"]
+          Text[2, 7] chars:[2, 7, "f\|oo"]
+    TableSeparator[11, 21]
+      TableRow[11, 21]
+        TableCell[11, 21] textOpen:[11, 12, "|"] text:[13, 19, "------"] textClose:[20, 21, "|"]
+          Text[13, 19] chars:[13, 19, "------"]
+    TableBody[22, 75]
+      TableRow[22, 35] rowNumber=1
+        TableCell[22, 35] textOpen:[22, 23, "|"] text:[24, 33, "b `\|` az"] textClose:[34, 35, "|"]
+          Text[24, 26] chars:[24, 26, "b "]
+          Code[26, 30] textOpen:[26, 27, "`"] text:[27, 29, "\|"] textClose:[29, 30, "`"]
+            Text[27, 29] chars:[27, 29, "\|"]
+          Text[30, 33] chars:[30, 33, " az"]
+      TableRow[36, 51] rowNumber=2
+        TableCell[36, 51] textOpen:[36, 37, "|"] text:[38, 49, "b **\|** im"] textClose:[50, 51, "|"]
+          Text[38, 40] chars:[38, 40, "b "]
+          StrongEmphasis[40, 46] textOpen:[40, 42, "**"] text:[42, 44, "\|"] textClose:[44, 46, "**"]
+            Text[42, 44] chars:[42, 44, "\|"]
+          Text[46, 49] chars:[46, 49, " im"]
+      TableRow[52, 75] rowNumber=3
+        TableCell[52, 75] textOpen:[52, 53, "|"] text:[54, 73, "**`a\\|b\\\|c\*d`**"] textClose:[74, 75, "|"]
+          StrongEmphasis[54, 73] textOpen:[54, 56, "**"] text:[56, 71, "`a\\|b\\\|c\*d`"] textClose:[71, 73, "**"]
+            Code[56, 71] textOpen:[56, 57, "`"] text:[57, 70, "a\\|b … \\\|c\*d"] textClose:[70, 71, "`"]
+              Text[57, 70] chars:[57, 70, "a\\|b … |c\*d"]
+          Text[73, 73]
+  Paragraph[77, 81]
+    Code[77, 81] textOpen:[77, 78, "`"] text:[78, 80, "\|"] textClose:[80, 81, "`"]
+      Text[78, 80] chars:[78, 80, "\|"]
 ````````````````````````````````
 
 

@@ -420,6 +420,14 @@ public class CoreNodeRenderer implements NodeRenderer {
         context.renderChildren(node);
     }
 
+    private static String codeSpanText(Code node, BasedSequence text) {
+        if (text.indexOf('\\') != -1) {
+            CodeSpanContainer container = (CodeSpanContainer) node.getAncestorOfType(CodeSpanContainer.class);
+            if (container != null) return Escaping.collapseWhitespace(container.unescapeCodeSpan(text), true);
+        }
+        return Escaping.collapseWhitespace(text, true);
+    }
+
     void render(Code node, NodeRendererContext context, HtmlWriter html) {
         HtmlRendererOptions htmlOptions = context.getHtmlOptions();
         if (htmlOptions.codeStyleHtmlOpen == null || htmlOptions.codeStyleHtmlClose == null) {
@@ -431,13 +439,13 @@ public class CoreNodeRenderer implements NodeRenderer {
             if (codeSoftLineBreaks && !htmlOptions.isSoftBreakAllSpaces) {
                 for (Node child : node.getChildren()) {
                     if (child instanceof Text) {
-                        html.text(Escaping.collapseWhitespace(child.getChars(), true));
+                        html.text(codeSpanText(node, child.getChars()));
                     } else {
                         context.render(child);
                     }
                 }
             } else {
-                html.text(Escaping.collapseWhitespace(node.getText(), true));
+                html.text(codeSpanText(node, node.getText()));
             }
             html.tag("/code");
         } else {
@@ -445,13 +453,13 @@ public class CoreNodeRenderer implements NodeRenderer {
             if (codeSoftLineBreaks && !htmlOptions.isSoftBreakAllSpaces) {
                 for (Node child : node.getChildren()) {
                     if (child instanceof Text) {
-                        html.text(Escaping.collapseWhitespace(child.getChars(), true));
+                        html.text(codeSpanText(node, child.getChars()));
                     } else {
                         context.render(child);
                     }
                 }
             } else {
-                html.text(Escaping.collapseWhitespace(node.getText(), true));
+                html.text(codeSpanText(node, node.getText()));
             }
             html.raw(htmlOptions.codeStyleHtmlClose);
         }
