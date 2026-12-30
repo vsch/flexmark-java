@@ -3,6 +3,7 @@ package com.vladsch.flexmark.core.test.util.parser.ast;
 import com.vladsch.flexmark.parser.Parser;
 import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.util.ast.TextCollectingVisitor;
+import com.vladsch.flexmark.util.sequence.BasedSequence;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -42,6 +43,21 @@ public class TextCollectingVisitorTest {
         TextCollectingVisitor collectingVisitor = new TextCollectingVisitor();
         final String text = collectingVisitor.collectAndGetText(document);
         assertEquals("Test text inline code", text);
+    }
+
+    @Test
+    public void test_multiline_inline_code_after_paragraph() {
+        Parser parser = Parser.builder().build();
+        for (String blank : new String[] { " ", "" }) {
+            String input = "x\n" + blank + "\n`\n x\n`";
+            Node document = parser.parse(input);
+            TextCollectingVisitor collectingVisitor = new TextCollectingVisitor();
+            assertEquals("x\n\n\n x\n", collectingVisitor.collectAndGetText(document));
+            BasedSequence sequence = collectingVisitor.collectAndGetSequence(document);
+            assertEquals("x\n\n\n x\n", sequence.toString());
+            assertEquals(input.indexOf('`') + 1, sequence.getIndexOffset(3));
+            assertEquals(input.lastIndexOf('x'), sequence.getIndexOffset(5));
+        }
     }
 
     @Test

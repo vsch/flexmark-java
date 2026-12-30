@@ -540,8 +540,8 @@ public class SegmentBuilderBase<S extends SegmentBuilderBase<S>> implements ISeg
                 this.endOffset = endOffset;
                 length += rangeSpan;
 
-                if (partsSize == 0) {
-                    // no last segment, add this one
+                if (partsSize == 0 || getSeg(partsSize - 1).getEnd() != startOffset) {
+                    // An omitted anchor can advance endOffset past the last stored segment.
                     addSeg(startOffset, endOffset);
                 } else {
                     // combine this with the last segment

@@ -59,6 +59,18 @@ public class BasedSegmentBuilderTest {
     }
 
     @Test
+    public void test_disjointRangesAfterOmittedAnchor() {
+        BasedSequence sequence = BasedSequence.of("0123456789");
+        BasedSegmentBuilder segments = BasedSegmentBuilder.emptyBuilder(sequence, F_TRACK_FIRST256);
+        segments.append(0, 3);
+        segments.appendAnchor(4);
+        segments.append(4, 6);
+
+        assertEquals("01245", segments.toString(sequence));
+        assertEquals(5, segments.length());
+    }
+
+    @Test
     public void test_basicEmptyAnchors() {
         String input = "0123456789";
         BasedSequence sequence = BasedSequence.of(input);
